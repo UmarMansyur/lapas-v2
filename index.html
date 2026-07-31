@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo-app.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/img/logo-app.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/plugins/select2/css/select2.min.css" />
+  <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="/assets/plugins/fontawesome/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="/assets/plugins/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="/assets/plugins/tabler-icons/tabler-icons.css" />
+  <link rel="stylesheet" href="/assets/plugins/@simonwep/pickr/themes/nano.min.css" />
+  <link rel="stylesheet" href="/assets/plugins/toastr/toatr.css" />
+  <link rel="stylesheet" href="/assets/plugins/summernote/summernote-bs4.min.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <title>PRIMKOPOS - Lapas II A Pamekasan</title>
+</head>
+
+<body>
+  <div id="layer">
+    <div class="loader"></div>
+  </div>
+  <div id="app"></div>
+  <script src="/assets/js/jquery-3.7.1.min.js"></script>
+  <script src="/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/feather.min.js"></script>
+  <script src="/assets/js/jquery.slimscroll.min.js"></script>
+  <script src="/assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>
+  <script src="/assets/js/theme-colorpicker.js"></script>
+  <script src="/assets/js/sweetalert2.all.min.js"></script>
+  <script src="/assets/scripts/es6-shim.js"></script>
+  <script src="/assets/scripts/websdk.client.bundle.min.js"></script>
+  <script src="/assets/plugins/summernote/summernote-bs4.min.js"></script>
+  <script src="/assets/plugins/select2/js/select2.min.js"></script>
+  <script src="/assets/scripts/fingerprint.sdk.min.js"></script>
+  <script src="/assets/plugins/apexchart/apexcharts.min.js" type="text/javascript"></script>
+  <script src="/assets/plugins/chartjs/chart.min.js" type="text/javascript"></script>
+  <script>
+    window.addEventListener("hide.bs.modal", () => {
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    });
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

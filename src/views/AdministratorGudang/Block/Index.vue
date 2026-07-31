@@ -1,0 +1,62 @@
+<script setup lang="ts">
+import Parent from '../../Layout/Parent.vue';
+import BreadCrumb from '../../../components/BreadCrumb.vue';
+import ModalBlock from './ModalBlock.vue';
+import usePagination from '../../../composables/pagination';
+import DeleteButton from '../../../components/DeleteButton.vue';
+import { ref } from 'vue';
+import DataTable from '../../../components/DataTable.vue';
+import type { Block } from '../../../types/type';
+const block = ref<any>({});
+const { data, setSearch, search, setPage, page, totalPage, nextPage, prevPage, startData, endData, totalData, setLimit, limit, isLoading, setSorting, sortBy } = usePagination(['block'], '/block');
+
+const setBlock = (item: Block) => {
+    block.value = {
+        name: item.name,
+        id: item.id.toString()
+    }
+}
+
+const clearBlock = () => {
+    block.value = {
+        name: '',
+        id: ''
+    }
+}
+
+</script>
+
+<template>
+    <Parent>
+        <BreadCrumb title="Blok Cabang" subtitle="Manajemen Blok Cabang">
+            <div class="page-btn gap-2 d-flex">
+                <button type="button" data-bs-toggle="modal" data-bs-target="#modal-block" class="btn btn-primary" @click="clearBlock">
+                    <i class="ti ti-circle-plus me-1"></i>
+                    Tambah Blok Cabang
+                </button>
+                <ModalBlock :name="block?.name" :id="block?.id" @refresh-value="clearBlock"></ModalBlock>
+
+            </div>
+        </BreadCrumb>
+        <DataTable :data="data" :setSearch="setSearch" :search="search" :setPage="setPage" :page="page"
+            :totalPage="totalPage" :nextPage="nextPage" :prevPage="prevPage" :startData="startData" :endData="endData"
+            :totalData="totalData" :setLimit="setLimit" :limit="limit" :columns="[
+                { key: 'name', label: 'Blok', sort: 'name' },
+                { key: 'action', label: 'Aksi', sort: '', className: 'text-center' },
+            ]" :is-loading="isLoading" :sort="sortBy" :set-sort="setSorting">
+            <tr v-for="(item, index) in data" :key="index">
+                <td>{{ item.name }}</td>
+                <td class="text-center gap-2 d-flex justify-content-center">
+                    <button type="button" class="btn btn-white p-2" data-bs-toggle="modal"
+                        data-bs-target="#modal-block" @click="setBlock(item)">
+                        <i class="ti ti-edit fs-16"></i>
+                    </button>
+                    <DeleteButton :endpoint="`/block/${item.id}`" queryKey="block"></DeleteButton>
+                </td>
+            </tr>
+
+        </DataTable>
+    </Parent>
+</template>
+
+<style scoped lang="css"></style>
